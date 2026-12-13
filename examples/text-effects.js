@@ -23,7 +23,7 @@ const depth = 14;
 const face = await Image.renderText(extrudeText, { font: inter, size: 110, color: 0xf8fafcff, ...bold });
 const side = await Image.renderText(extrudeText, { font: inter, size: 110, color: 0x3b82f6ff, ...bold });
 const x = Math.round((width - face.width - depth) / 2);
-for (let i = depth; i > 0; i--) canvas.composite(side.clone().lightness(1 - i * 0.03), { x: x + i, y: 600 + i });
+for (let i = depth; i > 0; i--) canvas.composite(side.clone().lightness(1 - (i / depth) * 0.45), { x: x + i, y: 600 + i });
 canvas.composite(face, { x, y: 600 });
 
 return canvas.encodePNG();
